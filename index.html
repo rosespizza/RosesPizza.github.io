@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosés Pizzería</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --color-principal: #8B0000;
+            --color-secundario: #2E4053;
+            --color-fondo-claro: #F5F5DC;
+            --color-fondo-medio: #DCDCDC;
+            --color-destacado: #DAA520; /* Dorado para contraste */
+            --color-texto-claro: #FFFFFF;
+            --color-redes-borde: #DAA520;
+            --color-redes-fondo: #FFFFFF;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-fondo-claro);
+            color: var(--color-secundario);
+            line-height: 1.6;
+            cursor: url('https://cdn.custom-cursor.com/packs/421/pack382.png'), auto;
+        }
+        
+        header {
+            background-color: var(--color-fondo-claro);
+            padding: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--color-principal);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links > a {
+            color: var(--color-secundario);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 600;
+            font-size: 1.05em;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        
+        .nav-links > a:hover {
+            color: var(--color-principal);
+            transform: translateY(-2px);
+        }
+
+        .contact-social-section {
+            display: flex;
+            align-items: center;
+            margin-left: 50px;
+        }
+
+        .contact-text {
+            /* Texto modificado aquí */
+            font-size: 1.05em;
+            font-weight: 700;
+            color: var(--color-secundario);
+            line-height: 1.2;
+            margin-right: 20px;
+            border-left: 2px solid var(--color-destacado);
+            padding-left: 10px;
+        }
+
+        .social-icons-compact {
+            display: flex;
+            align-items: center;
+        }
+        
+        .cart-icon-container {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .cart-icon-container:hover {
+            transform: scale(1.05);
+        }
+
+        .cart-icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 5px;
+        }
+
+        .cart-text {
+            font-weight: 600;
+            color: var(--color-secundario);
+        }
+
+        .social-icon-wrapper {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--color-destacado);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 10px;
+            overflow: hidden;
+            background-color: var(--color-redes-fondo);
+            transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .social-icon-wrapper:hover {
+            background-color: var(--color-destacado);
+            border-color: var(--color-destacado);
+            transform: translateY(-3px);
+        }
+
+        .social-icon-wrapper a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            text-decoration: none;
+        }
+
+        .social-icon-wrapper img {
+            width: 65%;
+            height: 65%;
+            object-fit: contain;
+            transition: filter 0.3s ease;
+        }
+        
+        .social-icon-wrapper:hover img {
+            filter: invert(100%) brightness(100%);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background-image: url('https://i.imgur.com/gfCNJji.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            color: var(--color-texto-claro); 
+            margin-bottom: 40px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 1;
+        }
+        
+        .hero h1, .hero p {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5em;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            color: var(--color-destacado); 
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+        }
+        
+        .hero p {
+            font-size: 1.4em;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--color-texto-claro); 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 80px 20px;
+        }
+
+        .menu-section {
+            text-align: center;
+        }
+        
+        .menu-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2em;
+            margin-bottom: 50px;
+            color: var(--color-principal);
+            position: relative;
+            text-align: center;
+        }
+        .menu-section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--color-destacado);
+            border-radius: 2px;
+        }
+        
+        .pizza-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        
+        .pizza-card {
+            background-color: var(--color-texto-claro);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--color-fondo-medio);
+        }
+        
+        .pizza-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .pizza-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--color-fondo-medio);
+        }
+        
+        .pizza-info {
+            padding: 25px;
+        }
+        
+        .pizza-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--color-secundario);
+        }
+        
+        .pizza-info p {
+            font-size: 1em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .pizza-info .price {
+            font-size: 1.6em;
+            font-weight: 800;
+            color: var(--color-destacado);
+            display: block;
+            text-align: right;
+        }
+
+        .quantity-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-top: 15px;
+            background-color: var(--color-principal);
+            color: var(--color-texto-claro);
+            border-radius: 8px;
+        }
+        .quantity-controls button {
+            background-color: transparent;
+            border: none;
+            color: var(--color-texto-claro);
+            font-size: 1.5em;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 10px 15px;
+            transition: background-color 0.2s ease;
+        }
+        .quantity-controls button:hover {
+            background-color: rgba(0,0,0,0.1);
+        }
+        .quantity-controls span {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .cart-popup {
+            position: absolute;
+            top: 75px; 
+            right: 20px;
+            width: 350px;
+            background-color: var(--color-texto-claro);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            padding: 25px;
+            text-align: center;
+            border: 1px solid var(--color-fondo-medio);
+            display: none;
+            z-index: 100;
+        }
+
+        .cart-popup h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: var(--color-secundario);
+        }
+        
+        .cart-items {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            text-align: left;
+        }
+        .cart-items li {
+            font-size: 1em;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-items li:last-child {
+            border-bottom: none;
+        }
+
+        .total-price {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--color-principal);
+            margin-top: 20px;
+            border-top: 2px solid var(--color-destacado);
+            padding-top: 10px;
+        }
+        .total-price span {
+            float: right;
+            color: var(--color-destacado);
+        }
+
+        .payment-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--color-texto-claro);
+            background-color: var(--color-principal);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+        .payment-button:hover:not(:disabled) {
+            background-color: #A03333;
+        }
+        .payment-button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .payment-options {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+            text-align: left;
+            padding: 15px;
+            border: 1px solid var(--color-fondo-medio);
+            border-radius: 8px;
+        }
+
+        .payment-options button {
+            background-color: var(--color-fondo-medio);
+            color: var(--color-secundario);
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .payment-options button:hover {
+            background-color: #D3D3D3;
+        }
+        
+        footer {
+            background-color: var(--color-secundario);
+            color: var(--color-texto-claro);
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Rosés Pizzería</div>
+            <div class="nav-links">
+                <a href="#menu">Menú</a>
+                <a href="#">Sobre Nosotros</a>
+                
+                <div class="contact-social-section">
+                    <div class="contact-text">Contacto y redes</div>
+                    <div class="social-icons-compact">
+                        <div class="social-icon-wrapper">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="Logo de WhatsApp">
+                        </div>
+                        <div class="social-icon-wrapper">
+                            <a href="https://www.instagram.com/hlsg222/" target="_blank" aria-label="Visita nuestro Instagram">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Logo de Instagram">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div id="cart-icon-container" class="cart-icon-container">
+                    <img class="cart-icon" src="https://cdn-icons-png.flaticon.com/512/107/107831.png" alt="Carrito de compras">
+                    <span class="cart-text">Tu Carrito</span>
+                </div>
+            </div>
+        </nav>
+        <div id="cart-popup" class="cart-popup">
+            <h3>Tu Carrito</h3>
+            <ul id="cart-items" class="cart-items">
+                <li>El carrito está vacío.</li>
+            </ul>
+            <div id="cart-total" class="total-price" style="display:none;">Total: <span id="total-amount">$0</span></div>
+            <button id="payment-btn" class="payment-button" disabled>Elegir método de pago</button>
+            <div id="payment-options" class="payment-options">
+                <button>Efectivo</button>
+                <button>Transferencia</button>
+                <button>Débito</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>La verdadera pizza artesanal</h1>
+            <p>Masa crujiente y sabrosa, hecha con pasión y tradición. Sabor que perdura, calidad que se siente en cada bocado.</p>
+        </section>
+        
+        <div class="main-container">
+            <section id="menu" class="menu-section">
+                <h2>Nuestro Menú</h2>
+                <div class="pizza-grid">
+                    <div class="pizza-card" data-pizza="Napolitana Clásica" data-price="12500">
+                        <img src="https://easyways.cl/storage/20210208143331pizza-napolitana.jpg" alt="Pizza Napolitana Clásica">
+                        <div class="pizza-info">
+                            <h3>1. Napolitana Clásica</h3>
+                            <p>Salsa de tomate de la casa, mozzarella fresca, rodajas de tomate, albahaca y aceite de oliva. ¡La auténtica clásica!</p>
+                            <span class="price">$12.500</span>
+                            <div class="quantity-controls">
+                                <button class="minus-btn">-</button>
+                                <span class="pizza-quantity">0</span>
+                                <button class="plus-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pizza-card" data-pizza="Jamón y Queso" data-price="13000">
+                        <img src="https://ohhpizza.com/wp-content/uploads/pizza_jamonyqueso_sinlactosa_730x470.jpg" alt="Pizza Jamón y Queso">
+                        <div class="pizza-info">
+                            <h3>2. Jamón y Queso</h3>
+                            <p>Mozzarella, abundante jamón cocido de calidad y orégano. Un clásico que nunca falla.</p>
+                            <span class="price">$13.000</span>
+                            <div class="quantity-controls">
+                                <button class="minus-btn">-</button>
+                                <span class="pizza-quantity">0</span>
+                                <button class="plus-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pizza-card" data-pizza="Pepperoni Clásico" data-price="14000">
+                        <img src="https://www.sortirambnens.com/wp-content/uploads/2019/02/pizza-de-peperoni.jpg" alt="Pizza Pepperoni">
+                        <div class="pizza-info">
+                            <h3>3. Pepperoni Clásico</h3>
+                            <p>Salsa de tomate, mozzarella y rodajas de pepperoni. El sabor potente que todos aman.</p>
+                            <span class="price">$14.000</span>
+                            <div class="quantity-controls">
+                                <button class="minus-btn">-</button>
+                                <span class="pizza-quantity">0</span>
+                                <button class="plus-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pizza-card" data-pizza="Pollo BBQ" data-price="15500">
+                        <img src="https://cdn.papajohns.cl/thumbnails/pizzas/pollobbq_1691158286_large.jpg" alt="Pizza Pollo BBQ">
+                        <div class="pizza-info">
+                            <h3>4. Pollo BBQ</h3>
+                            <p>Salsa BBQ, mozzarella, pollo asado, cebolla morada y cilantro. Dulce y sabrosa.</p>
+                            <span class="price">$15.500</span>
+                            <div class="quantity-controls">
+                                <button class="minus-btn">-</button>
+                                <span class="pizza-quantity">0</span>
+                                <button class="plus-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pizza-card" data-pizza="Vegetariana Premium" data-price="16000">
+                        <img src="https://www.cocinadelirante.com/sites/default/files/images/2025/05/pizza-vegetariana.jpg" alt="Pizza Vegetariana">
+                        <div class="pizza-info">
+                            <h3>5. Vegetariana Premium</h3>
+                            <p>Mozzarella, champiñones, pimentón, cebolla, aceitunas y queso de cabra. Explosión de vegetales.</p>
+                            <span class="price">$16.000</span>
+                            <div class="quantity-controls">
+                                <button class="minus-btn">-</button>
+                                <span class="pizza-quantity">0</span>
+                                <button class="plus-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pizza-card" data-pizza="La Cuatro Quesos" data-price="17500">
+                        <img src="https://recetinas.com/wp-content/uploads/2018/04/pizza-cuatro-quesos.jpg" alt="Pizza Cuatro Quesos">
+                        <div class="pizza-info">
+                            <h3>6. La Cuatro Quesos</h3>
+                            <p>Mezcla de mozzarella, provolone, gorgonzola y parmesano. Cremosa y con sabor profundo.</p>
+                            <span class="price">$17.500</span>
+                            <div class="quantity-controls">
+                                <button class="minus-btn">-</button>
+                                <span class="pizza-quantity">0</span>
+                                <button class="plus-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pizza-card" data-pizza="Mediterránea" data-price="19000">
+                        <img src="https://www.bekiacocina.com/images/cocina/0000/247-h.jpg" alt="Pizza Mediterránea">
+                        <div class="pizza-info">
+                            <h3>7. Mediterránea</h3>
+                            <p>Mozzarella, jamón serrano, rúcula, tomates cherry y parmesano. Fresca y gourmet.</p>
+                            <span class="price">$19.000</span>
+                            <div class="quantity-controls">
+                                <button class="minus-btn">-</button>
+                                <span class="pizza-quantity">0</span>
+                                <button class="plus-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pizza-card" data-pizza="La Chilena" data-price="18000">
+                        <img src="https://tofuu.getjusto.com/orioneat-local/resized2/3wF9sNZdqTWxKwvjn-2400-x.webp" alt="Pizza La Chilena">
+                        <div class="pizza-info">
+                            <h3>8. La Chilena</h3>
+                            <p>Carne mechada, cebolla salteada y un toque de ají verde. El sabor que representa a tu público.</p>
+                            <span class="price">$18.000</span>
+                            <div class="quantity-controls">
+                                <button class="minus-btn">-</button>
+                                <span class="pizza-quantity">0</span>
+                                <button class="plus-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Rosés Pizzería. Todos los derechos reservados.</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = {};
+            const cartItemsList = document.getElementById('cart-items');
+            const paymentBtn = document.getElementById('payment-btn');
+            const paymentOptions = document.getElementById('payment-options');
+            const pizzaCards = document.querySelectorAll('.pizza-card');
+            const cartIconContainer = document.getElementById('cart-icon-container');
+            const cartPopup = document.getElementById('cart-popup');
+            const totalAmountSpan = document.getElementById('total-amount');
+            const cartTotalDiv = document.getElementById('cart-total');
+
+            function formatPrice(price) {
+                return `$${price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+            }
+
+            function updateCartDisplay() {
+                cartItemsList.innerHTML = '';
+                let totalItems = 0;
+                let totalPrice = 0;
+                
+                const pizzasInCart = Object.keys(cart).filter(pizzaName => cart[pizzaName].quantity > 0);
+
+                if (pizzasInCart.length === 0) {
+                    cartItemsList.innerHTML = '<li>El carrito está vacío.</li>';
+                    paymentBtn.disabled = true;
+                    cartTotalDiv.style.display = 'none';
+                } else {
+                    pizzasInCart.forEach(pizzaName => {
+                        const pizzaInfo = cart[pizzaName];
+                        const itemPrice = pizzaInfo.quantity * pizzaInfo.price;
+                        const listItem = document.createElement('li');
+                        listItem.innerHTML = `<span>${pizzaName} (${pizzaInfo.quantity})</span><span>${formatPrice(itemPrice)}</span>`;
+                        cartItemsList.appendChild(listItem);
+                        totalItems += pizzaInfo.quantity;
+                        totalPrice += itemPrice;
+                    });
+                    paymentBtn.disabled = false;
+                    totalAmountSpan.textContent = formatPrice(totalPrice);
+                    cartTotalDiv.style.display = 'block';
+                }
+            }
+
+            pizzaCards.forEach(card => {
+                const pizzaName = card.dataset.pizza;
+                const pizzaPrice = parseInt(card.dataset.price);
+                const quantitySpan = card.querySelector('.pizza-quantity');
+                const minusBtn = card.querySelector('.minus-btn');
+                const plusBtn = card.querySelector('.plus-btn');
+
+                if (!cart[pizzaName]) {
+                    cart[pizzaName] = { quantity: 0, price: pizzaPrice };
+                }
+                quantitySpan.textContent = cart[pizzaName].quantity;
+
+
+                plusBtn.addEventListener('click', () => {
+                    cart[pizzaName].quantity++;
+                    quantitySpan.textContent = cart[pizzaName].quantity;
+                    updateCartDisplay();
+                });
+
+                minusBtn.addEventListener('click', () => {
+                    if (cart[pizzaName].quantity > 0) {
+                        cart[pizzaName].quantity--;
+                        quantitySpan.textContent = cart[pizzaName].quantity;
+                        updateCartDisplay();
+                    }
+                });
+            });
+
+            paymentBtn.addEventListener('click', () => {
+                paymentOptions.style.display = (paymentOptions.style.display === 'flex') ? 'none' : 'flex';
+            });
+
+            cartIconContainer.addEventListener('click', (event) => {
+                event.stopPropagation();
+                cartPopup.style.display = (cartPopup.style.display === 'block') ? 'none' : 'block';
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!cartPopup.contains(event.target) && !cartIconContainer.contains(event.target)) {
+                    cartPopup.style.display = 'none';
+                }
+            });
+
+            updateCartDisplay();
+        });
+    </script>
+</body>
+</html>
